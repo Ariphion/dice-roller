@@ -72,7 +72,7 @@ class DiceRollerApp:
 
         self.roll_button = tk.Button(
             self.root,
-            text="Roll",
+            text="Roll (Space)",
             font=("Arial", 14),
             width=12,
             command=self.roll,
