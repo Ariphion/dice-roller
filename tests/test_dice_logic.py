@@ -2,7 +2,7 @@ import re
 
 import pytest
 
-from dice_logic import get_dice_variant, get_frame_duration_ms, roll_die, get_dice_sum
+from dice_logic import get_dice_sum, get_dice_variant, get_frame_duration_ms, roll_die
 
 
 def test_roll_die_in_range():
