@@ -2,7 +2,7 @@ import re
 
 import pytest
 
-from dice_logic import get_dice_variant, get_frame_duration_ms, roll_die
+from dice_logic import get_dice_sum, get_dice_variant, get_frame_duration_ms, roll_die
 
 
 def test_roll_die_in_range():
@@ -31,3 +31,15 @@ def test_get_frame_duration_ms():
 def test_get_frame_duration_invalid_speed():
     with pytest.raises(ValueError):
         get_frame_duration_ms(3)
+
+def test_get_dice_sum():
+    assert get_dice_sum(1, 1) == 2
+    assert get_dice_sum(3, 4) == 7
+    assert get_dice_sum(6, 6) == 12
+
+
+def test_get_dice_sum_invalid():
+    with pytest.raises(ValueError):
+        get_dice_sum(0, 4)
+    with pytest.raises(ValueError):
+        get_dice_sum(2, 7)

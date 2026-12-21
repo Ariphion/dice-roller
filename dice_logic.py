@@ -21,3 +21,9 @@ def get_frame_duration_ms(speed: int, base_ms: int = 50) -> int:
     if speed not in VALID_SPEEDS:
         raise ValueError(f"Speed must be one of {sorted(VALID_SPEEDS)}, got {speed}")
     return base_ms // speed
+
+def get_dice_sum(die1: int, die2: int) -> int:
+    """Return the sum of two dice values (each between 1 and 6)."""
+    if not (1 <= die1 <= 6 and 1 <= die2 <= 6):
+        raise ValueError(f"Dice values must be between 1 and 6, got {die1} and {die2}")
+    return die1 + die2
