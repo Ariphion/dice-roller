@@ -6,9 +6,10 @@
 - [ ] `python -m py_compile app.py dice_logic.py` (syntax/build check)
 - [ ] `ruff check .` (linting)
 - [ ] `python -m pytest -v` (automated unit tests)
+- [ ] Manual check: `python app.py` (if UI/behavior changed)
 
 ## Are there any risks?
-<!-- Describe potential side effects, breaking changes, or write "None" -->
+<!-- Risk level: Low / Medium / High. Describe potential side effects, breaking changes, or write "None" -->
 
 ## Checklist
 - [ ] Branch follows naming convention (`feature/*` or `fix/*`)
