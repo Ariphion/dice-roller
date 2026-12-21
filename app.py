@@ -3,7 +3,7 @@ import tkinter as tk
 
 from PIL import Image, ImageTk
 
-from dice_logic import get_dice_variant, get_frame_duration_ms, roll_die
+from dice_logic import get_dice_sum, get_dice_variant, get_frame_duration_ms, roll_die
 
 ASSETS_DIR = os.path.join(os.path.dirname(__file__), "assets")
 TOTAL_FRAMES = 12
@@ -57,6 +57,13 @@ class DiceRollerApp:
         self.dice_window2 = tk.Label(dice_frame, image=self.current_img2)
         self.dice_window2.pack(side=tk.LEFT, padx=30)
 
+        self.total_label = tk.Label(
+            self.root,
+            text="Total: -",
+            font=("Arial", 16, "bold"),
+        )
+        self.total_label.pack(pady=(0, 10))
+
         self.roll_button = tk.Button(
             self.root,
             text="Roll",
@@ -64,10 +71,11 @@ class DiceRollerApp:
             width=12,
             command=self.roll,
         )
-        self.roll_button.pack(pady=20)
+        self.roll_button.pack(pady=(0, 20))
 
     def roll(self) -> None:
         self.roll_button.config(state=tk.DISABLED)
+        self.total_label.config(text="Total: ...")
         self._animate_roll(0)
 
     def _animate_roll(self, frame: int) -> None:
@@ -77,12 +85,15 @@ class DiceRollerApp:
             delay = get_frame_duration_ms(self.speed.get())
             self.root.after(delay, self._animate_roll, frame + 1)
         else:
-            dice1_file = get_dice_variant(roll_die())
-            dice2_file = get_dice_variant(roll_die())
+            val1 = roll_die()
+            val2 = roll_die()
+            dice1_file = get_dice_variant(val1)
+            dice2_file = get_dice_variant(val2)
             self.current_img1 = self._load_image(dice1_file)
             self.current_img2 = self._load_image(dice2_file)
             self.dice_window1.config(image=self.current_img1)
             self.dice_window2.config(image=self.current_img2)
+            self.total_label.config(text=f"Total: {get_dice_sum(val1, val2)}")
             self.root.after(500, lambda: self.roll_button.config(state=tk.NORMAL))
 
 
