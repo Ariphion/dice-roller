@@ -33,6 +33,12 @@ class DiceRollerApp:
         self._build_menu()
         self._build_ui()
 
+        self.root.bind("<space>", self._on_space_roll)
+
+    def _on_space_roll(self, _event: tk.Event) -> None:
+        if str(self.roll_button["state"]) != tk.DISABLED:
+            self.roll()
+
     def _load_image(self, filename: str) -> ImageTk.PhotoImage:
         path = os.path.join(ASSETS_DIR, filename)
         img = Image.open(path)
